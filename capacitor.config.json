@@ -1,0 +1,7 @@
+{
+  "appId": "com.hozyainkarty.game",
+  "appName": "Хозяин Карты",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": { "androidScheme": "https" }
+}
