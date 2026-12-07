@@ -19,10 +19,9 @@ const brands=[
 const streets=['Ленина','Бабушкина','Амурская','Борсоева','Байкальская','Карла Маркса','Советская','Гагарина','Красноармейская','Пушкина','Кирова','Чкалова','Труда','Байкальская','Горького'];
 const bots=[{name:'Аркадий Бобров',short:'Бобров',avatar:'АБ',cash:9200000},{name:'Тимофей Зотов',short:'Зотов',avatar:'ТЗ',cash:6700000},{name:'Лана Кремнёва',short:'Кремнёва',avatar:'ЛК',cash:11200000}];
 const KEY='hozyain_karty_save_v4';
-let state=loadState();let businesses=makeBusinesses();let eventsFeed=state.feed||[];let map,markers,office,carto,osmFallback=false,selectedCity=state.city||0;
+let state=loadState()||fresh();Object.assign(state,fresh(),state);let businesses=makeBusinesses();let eventsFeed=state.feed||[];let map,markers,office,carto,osmFallback=false,selectedCity=state.city||0;
 function loadState(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}}
 function fresh(){return {cash:1500000,city:0,zone:2,offline:3,prestige:0,owned:{},botOwned:{},feed:[],last:Date.now(),lastDaily:0,achievements:[],totalCollected:0,totalBought:0,auction:null,auctionAt:Date.now()+300000,quarterBonus:0,ads:{},incomeOverride:0}}
-if(!state)state=fresh();Object.assign(state,fresh(),state);
 function save(){localStorage.setItem(KEY,JSON.stringify(state));hud()}
 function makeBusinesses(){let arr=[];cities.forEach((c,ci)=>{for(let i=0;i<50;i++){let id=ci*50+i,brand=brands[(i*7+ci*11)%brands.length],lat=c.lat+Math.sin((i+1)*2.17)*(.006+(i%7)*.0015),lon=c.lon+Math.cos((i+2)*1.71)*(.009+(i%9)*.0018),area=Math.round(32+((i*37+ci*19)%220)),price=17000+((i*791+ci*9001)%49000),base=500+((i*421+ci*733)%6800);arr.push({id,city:ci,name:brand[0]+(i>0?' · '+(i+1):''),type:brand[1],address:streets[(i*3+ci)%streets.length]+', '+(2+(i*2)%118),lat,lon,area,floors:1+(i*7+ci)%8,neighbors:1+(i*5)%14,price,income:base,level:1,bank:0,owner:'free',district:Math.round(lat*1000)+':'+Math.round(lon*1000),created:0})}});arr.forEach(b=>{if(state.owned[b.id])Object.assign(b,state.owned[b.id],{owner:'player'});if(state.botOwned[b.id])b.owner=state.botOwned[b.id]});return arr}
 function vibrate(n=50){try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}}
