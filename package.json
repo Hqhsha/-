@@ -1,9 +1,17 @@
 {
   "name": "hozyain-karty",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Хозяин Карты — мобильная экономическая игра",
-  "scripts": { "build": "node -e \"console.log('Static app ready')\"" },
-  "dependencies": { "@capacitor/android": "^7.4.3", "@capacitor/core": "^7.4.3" },
-  "devDependencies": { "@capacitor/cli": "^7.4.3" }
+  "description": "Хозяин Карты — мобильная экономическая стратегия",
+  "scripts": {
+    "build": "node -e \"const fs=require('fs');const path=require('path');fs.mkdirSync('www/vendor',{recursive:true});for(const f of ['leaflet.js','leaflet.css'])fs.copyFileSync(path.join('node_modules/leaflet/dist',f),path.join('www/vendor',f));console.log('Leaflet bundled for offline gameplay')\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
 }
