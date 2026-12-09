@@ -253,5 +253,6 @@ window.Game={tab,openBusiness,closeSheet,buy,upgrade,sell,admin,adminReload,admi
 /* Экспортируем обработчики ДО запуска init: даже если инициализация карты завершится ошибкой, меню останется рабочим. */
 window.Game={tab,openBusiness,closeSheet,buy,upgrade,sell,admin,adminReload,adminMoney,adminDiamonds,adminIncome,adminGive,adminSteal,closeModal,reset,daily,expandZone,manager,changeCity,prestige,bid,advert,taxPay,taxRisk,startGame,splashSettings,splashAchievements,splashAbout,openShop,shopTab,testPurchase,exchange,claimDiamondDaily,watchAd,claimTelegram,startRaid,finishCollect,logout,showAuth:()=>authGate.classList.remove('hidden')};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{try{init()}catch(e){console.error('Init error:',e);toast('Ошибка запуска: '+(e.message||'неизвестная ошибка'))}});else{try{init()}catch(e){console.error('Init error:',e);toast('Ошибка запуска: '+(e.message||'неизвестная ошибка'))}}
+initializeAuth();
 })();
 </script></body></html>
