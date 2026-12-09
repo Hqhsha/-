@@ -170,7 +170,7 @@ function renderShop(tabName='buy'){
   const now=Date.now(),limits=state.moneyExchangeLimits||(state.moneyExchangeLimits={cash:[],investor:[]});
   for(const key of ['cash','investor'])limits[key]=(limits[key]||[]).filter(t=>now-t<86400000);
   const items=[['Чемодан денег','+1 000 000 ₽',250,'cash',5],['Инвестор','+10 000 000 ₽',2000,'investor',2],['Буст дохода x2','На 2 часа',150,'boost',0],['Сундук Магната','Случайный свободный бизнес',300,'chest',0]];
-  body='<div class="shop-items">'+items.map(x=>{const used=x[4]?(limits[x[3]]||[]).length:0,limited=x[4]&&used>=x[4],label=limited?'Лимит на сегодня':'💎 '+x[2];return '<div class="shop-item"><div><b>'+x[0]+'</b><small>'+x[1]+(x[4]?' · сегодня '+used+'/'+x[4]:'')+'</small></div><button '+(balance<x[2]||limited?'disabled':'')+' onclick="Game.exchange(\\''+x[3]+'\\','+x[2]+')">'+label+'</button></div>'}).join('')+'</div>';
+  body='<div class="shop-items">'+items.map(x=>{const used=x[4]?(limits[x[3]]||[]).length:0,limited=x[4]&&used>=x[4],label=limited?'Лимит на сегодня':'💎 '+x[2];return '<div class="shop-item"><div><b>'+x[0]+'</b><small>'+x[1]+(x[4]?' · сегодня '+used+'/'+x[4]:'')+'</small></div><button '+(balance<x[2]||limited?'disabled':'')+' onclick="Game.exchange(&quot;'+x[3]+'&quot;,'+x[2]+')">'+label+'</button></div>'}).join('')+'</div>';
  }else{
   const dailyLeft=Math.max(0,86400000-(Date.now()-(state.lastDiamondDaily||0)));
   const dailyText=dailyLeft?'Доступно через '+Math.ceil(dailyLeft/3600000)+' ч.':'Получить +15 💎';
