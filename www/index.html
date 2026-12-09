@@ -128,7 +128,14 @@ function revealSplash(){authGate.classList.add('hidden');const splashAccount=doc
 async function loadCloudSave(){
  if(!authUser||!supabaseClient)throw new Error('Supabase session unavailable');
  try{const {data,error}=await supabaseClient.from('profiles').select('money,diamonds,businesses,updated_at').eq('id',authUser.id).maybeSingle();if(error)throw error;
-  if(!data){cloudSaveLabel='Первое сохранение';return false}
+  if(!data){
+   // Migrate an existing save from the former table when present.
+   try{const legacy=await supabaseClient.from('hk_game_saves').select('save_data').eq('user_id',authUser.id).maybeSingle();
+    if(!legacy.error&&legacy.data?.save_data&&typeof legacy.data.save_data==='object'){Object.assign(state,fresh(),legacy.data.save_data);cloudSaveLabel='Старое сохранение перенесено';return true}
+    if(legacy.error)console.warn('Legacy save lookup skipped:',legacy.error);
+   }catch(legacyError){console.warn('Legacy save migration skipped:',legacyError)}
+   cloudSaveLabel='Первое сохранение';return false
+  }
   const saved=data.businesses&&typeof data.businesses==='object'?data.businesses:{};
   if(saved.state&&typeof saved.state==='object')Object.assign(state,fresh(),saved.state);
   else{state.owned=Array.isArray(saved.owned)?Object.fromEntries(saved.owned.map(b=>[b.id,b])):{}}
