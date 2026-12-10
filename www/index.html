@@ -143,7 +143,10 @@ button{white-space:nowrap;overflow:visible;cursor:pointer;-webkit-tap-highlight-
 /* ===== NEON PNG MENU + SECOND LEVEL MENU ===== */
 #splash{z-index:2200;background:#080313}
 #splash:before{opacity:1!important;background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important}
-#splash .splash-hud,#splash .splash-footer{display:none!important}
+#splash .splash-hud{display:block!important;position:absolute;inset:0;z-index:7;pointer-events:none}
+#splash .splash-chip:first-child{position:absolute;left:2.1%;top:3.7%;width:14.8%;height:8%;min-height:0;padding:0!important;border:0!important;border-radius:16px;background:transparent!important;box-shadow:none!important;color:transparent!important;font-size:0!important;pointer-events:auto}
+#splash .splash-chip:last-child,#splash .splash-footer{display:none!important}
+#splashGems{position:absolute;left:43%;top:14%;font-size:clamp(12px,2.5vw,25px);color:#f5efff!important;text-shadow:0 2px 6px #000;line-height:1}
 #splash .splash-account{top:calc(env(safe-area-inset-top) + 10px);left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
 #splash .splash-actions{position:absolute!important;inset:0!important;left:0!important;right:0!important;bottom:0!important;display:block!important;pointer-events:none!important;z-index:8}
 #splash .splash-actions button{position:absolute!important;left:73.0%!important;width:24.0%!important;height:11.2%!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:16px!important;background:transparent!important;color:transparent!important;font-size:0!important;letter-spacing:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:auto!important;opacity:.015!important;transform:none!important}
@@ -376,7 +379,7 @@ function effectiveIncome(b){let ad=state.ads&&state.ads[b.id],boost=state.income
 function rankTier(assets){return assets>=500000000?3:assets>=100000000?2:assets>=10000000?1:0}
 function rankName(t){return ['Начинающий инвестор','Предприниматель','Крупный инвестор','Магнат'][t]}
 function checkRankReward(assets){let tier=rankTier(assets),old=Number(state.rankTier)||0;if(tier>old){let gain=(tier-old)*20;state.diamonds=(Number(state.diamonds)||0)+gain;state.rankTier=tier;localStorage.setItem(KEY,JSON.stringify(state));toast('💎 Новый ранг: '+rankName(tier)+' · +'+gain+' алмазов!');sound(1080,.22,'triangle')}}
-function hud(){if(!$('cash'))return;$('cash').textContent=fmt(state.cash);updateWeatherUI();let assets=owned().reduce((s,b)=>s+cost(b),0)+state.cash,tier=rankTier(assets);$('rank').textContent=rankName(tier);$('collectAmount').textContent=fmt(owned().reduce((s,b)=>s+b.bank,0));let d=Number(state.diamonds)||0;if($('splashGems'))$('splashGems').textContent=d.toLocaleString('ru-RU');if($('gameGems'))$('gameGems').textContent=d.toLocaleString('ru-RU');if($('shopGemBalance'))$('shopGemBalance').textContent=d.toLocaleString('ru-RU');checkRankReward(assets)}
+function hud(){if(!$('cash'))return;$('cash').textContent=fmt(state.cash);updateWeatherUI();let assets=owned().reduce((s,b)=>s+cost(b),0)+state.cash,tier=rankTier(assets);$('rank').textContent=rankName(tier);if($('collectAmount'))$('collectAmount').textContent=fmt(owned().reduce((s,b)=>s+b.bank,0));let d=Number(state.diamonds)||0;if($('splashGems'))$('splashGems').textContent=d.toLocaleString('ru-RU');if($('gameGems'))$('gameGems').textContent=d.toLocaleString('ru-RU');if($('shopGemBalance'))$('shopGemBalance').textContent=d.toLocaleString('ru-RU');checkRankReward(assets)}
 function mapInit(){
  if(!window.L||typeof window.L.map!=='function')throw new Error('Leaflet JS не загрузился из ./vendor/leaflet.js');
  const el=document.getElementById('map');
