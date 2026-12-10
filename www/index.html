@@ -78,7 +78,168 @@
 .collect{transform-origin:center;position:relative;overflow:visible}.collect.collect-pop{animation:collectPop .32s ease}.gold-particle{position:fixed;z-index:1800;pointer-events:none;width:7px;height:7px;border-radius:50%;background:#ffd76b;box-shadow:0 0 9px #ffcf52;animation:goldBurst .75s ease-out forwards}
 .quest-card{background:#2c3242;border:1px solid #41495d;border-radius:14px;padding:12px;margin:9px 0}.quest-card b{display:block}.quest-card .progress{margin:9px 0 5px}.quest-reward{color:#f2ca70;font-size:12px}
 @keyframes bonusPulse{0%{transform:scale(.92);box-shadow:0 0 0 0 rgba(255,195,70,.65)}70%{transform:scale(1.08);box-shadow:0 0 0 16px rgba(255,195,70,0)}100%{transform:scale(.92);box-shadow:0 0 0 0 rgba(255,195,70,0)}}@keyframes bonusRing{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.45);opacity:0}}@keyframes collectPop{0%{transform:scale(1)}45%{transform:scale(.92)}75%{transform:scale(1.08)}100%{transform:scale(1)}}@keyframes goldBurst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}}
-button,.btn-premium{background:linear-gradient(145deg,#8e63d9,#51317f 55%,#251b3b);color:#fff;border:1px solid #a987e8;box-shadow:inset 0 1px 0 #ffffff42,inset 0 -3px 8px #10091f99,0 5px 14px #0006;text-shadow:0 1px 2px #0006}button:active{transform:translateY(1px) scale(.985)}.nav button{background:transparent;border:0;box-shadow:none}.nav .collect{background:linear-gradient(145deg,#ffe08b,#e5b95c 58%,#a97827);color:#20170a;border:1px solid #ffe5a5;box-shadow:inset 0 2px 0 #fff9,inset 0 -5px 10px #86581955,0 8px 24px #e5b95c66}.nav svg{width:23px;height:23px;display:block;margin:0 auto 4px;filter:drop-shadow(0 0 5px #b78cff88)}.gold-coin{position:fixed;z-index:1800;pointer-events:none;font-size:22px;animation:coinBurst .95s ease-out forwards;filter:drop-shadow(0 2px 5px #0009)}@keyframes coinBurst{0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0)}12%{opacity:1}55%{opacity:1;transform:translate(var(--dx),calc(var(--dy) - 35px)) scale(1.1) rotate(260deg)}100%{opacity:0;transform:translate(calc(var(--dx)*1.5),calc(var(--dy) + 75px)) scale(.6) rotate(620deg)}}\n</style></head><body>
+button,.btn-premium{background:linear-gradient(145deg,#8e63d9,#51317f 55%,#251b3b);color:#fff;border:1px solid #a987e8;box-shadow:inset 0 1px 0 #ffffff42,inset 0 -3px 8px #10091f99,0 5px 14px #0006;text-shadow:0 1px 2px #0006}button:active{transform:translateY(1px) scale(.985)}.nav button{background:transparent;border:0;box-shadow:none}.nav .collect{background:linear-gradient(145deg,#ffe08b,#e5b95c 58%,#a97827);color:#20170a;border:1px solid #ffe5a5;box-shadow:inset 0 2px 0 #fff9,inset 0 -5px 10px #86581955,0 8px 24px #e5b95c66}.nav svg{width:23px;height:23px;display:block;margin:0 auto 4px;filter:drop-shadow(0 0 5px #b78cff88)}.gold-coin{position:fixed;z-index:1800;pointer-events:none;font-size:22px;animation:coinBurst .95s ease-out forwards;filter:drop-shadow(0 2px 5px #0009)}@keyframes coinBurst{0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0)}12%{opacity:1}55%{opacity:1;transform:translate(var(--dx),calc(var(--dy) - 35px)) scale(1.1) rotate(260deg)}100%{opacity:0;transform:translate(calc(var(--dx)*1.5),calc(var(--dy) + 75px)) scale(.6) rotate(620deg)}}\n
+/* ===== PREMIUM MOBILE BUTTON SYSTEM — visual-only ===== */
+.btn-premium,
+button:not(.nav button):not(.secondary):not(.danger):not(.shop-tab):not(.splash-chip):not(.shop-close):not(.close){
+  position:relative;
+  isolation:isolate;
+  border:1px solid rgba(255,255,255,.30);
+  border-radius:13px;
+  color:#fff;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.25) 0%,rgba(255,255,255,.06) 34%,rgba(0,0,0,.10) 100%),
+    linear-gradient(180deg,#b77cff 0%,#853bd2 48%,#4a1b7c 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(255,255,255,.40),
+    inset 0 -3px 7px rgba(15,5,30,.38),
+    0 4px 0 #2c3242,
+    0 8px 16px rgba(0,0,0,.38);
+  text-shadow:0 1px 2px rgba(0,0,0,.55);
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease,box-shadow .12s ease,filter .16s ease,border-color .16s ease;
+}
+button:not(:disabled):not(.nav button):not(.secondary):not(.danger):not(.shop-tab):not(.splash-chip):not(.shop-close):not(.close):hover,
+.btn-premium:not(:disabled):hover{
+  filter:brightness(1.09);
+  border-color:rgba(255,255,255,.48);
+}
+button:not(:disabled):not(.nav button):not(.secondary):not(.danger):not(.shop-tab):not(.splash-chip):not(.shop-close):not(.close):active,
+.btn-premium:not(:disabled):active{
+  transform:translateY(4px);
+  box-shadow:
+    inset 0 2px 5px rgba(255,255,255,.22),
+    inset 0 -2px 5px rgba(15,5,30,.32),
+    0 0 0 transparent,
+    0 2px 5px rgba(0,0,0,.25);
+}
+button:disabled,.btn-premium:disabled{filter:saturate(.55);box-shadow:none!important;transform:none!important;cursor:default}
+
+/* Glass secondary actions and segmented tabs */
+.secondary,.close,.shop-tab,.shop-close,.splash-chip,
+.auth-action.secondary,.auth-action.offline{
+  border:1px solid rgba(155,81,224,.50);
+  color:#f3eaff;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.025)),
+    rgba(255,255,255,.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.20),
+    inset 0 -2px 5px rgba(0,0,0,.22),
+    0 3px 0 rgba(35,29,52,.95),
+    0 7px 15px rgba(0,0,0,.25);
+  text-shadow:0 1px 2px rgba(0,0,0,.55);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  transition:transform .12s ease,box-shadow .16s ease,border-color .16s ease,background .16s ease;
+}
+.secondary:hover,.close:hover,.shop-tab:hover,.shop-close:hover,.splash-chip:hover,
+.auth-action.secondary:hover,.auth-action.offline:hover{
+  border-color:rgba(190,126,255,.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.25),
+    inset 0 0 18px rgba(155,81,224,.20),
+    0 3px 0 rgba(35,29,52,.95),
+    0 0 18px rgba(155,81,224,.28);
+}
+.secondary:active,.close:active,.shop-tab:active,.shop-close:active,
+.splash-chip:active,.auth-action.secondary:active,.auth-action.offline:active{
+  transform:translateY(3px);
+  box-shadow:inset 0 1px 4px rgba(255,255,255,.12),0 0 0 transparent;
+}
+.shop-tab.active{
+  color:#fff;
+  border-color:rgba(216,170,255,.95);
+  background:linear-gradient(180deg,rgba(190,125,255,.38),rgba(91,36,139,.45)),rgba(255,255,255,.07);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 0 16px rgba(155,81,224,.34);
+}
+
+/* Destructive actions keep their red meaning, with the same physical depth */
+.danger{
+  color:#fff;
+  border:1px solid rgba(255,255,255,.28);
+  background:linear-gradient(180deg,#ff8585 0%,#d94c5b 48%,#8d263c 100%);
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.32),inset 0 -3px 6px rgba(45,0,10,.35),0 4px 0 #512735,0 8px 15px rgba(0,0,0,.28);
+  text-shadow:0 1px 2px rgba(0,0,0,.55);
+}
+.danger:active:not(:disabled){transform:translateY(4px);box-shadow:inset 0 2px 5px rgba(255,255,255,.2),0 0 0 transparent}
+
+/* Auth and shop primary buttons use the same premium purple material */
+.auth-action:not(.secondary):not(.offline),
+.shop-card button,.shop-item button,
+.splash-actions button.primary{
+  border:1px solid rgba(255,255,255,.34);
+  color:#fff;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 38%,rgba(0,0,0,.12)),linear-gradient(180deg,#b77cff,#853bd2 48%,#4a1b7c);
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.38),inset 0 -3px 7px rgba(15,5,30,.38),0 4px 0 #2c3242,0 8px 18px rgba(0,0,0,.35);
+}
+.auth-action:not(.secondary):not(.offline):active,
+.shop-card button:active,.shop-item button:active,
+.splash-actions button.primary:active{transform:translateY(4px);box-shadow:inset 0 2px 5px rgba(255,255,255,.2),0 0 0 transparent}
+
+/* The central COLLECT button is the brightest element */
+.nav .collect{
+  position:relative;
+  isolation:isolate;
+  border:1px solid rgba(255,255,255,.68);
+  color:#382407;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 34%,rgba(96,53,0,.18)),
+    linear-gradient(180deg,#fff0a0 0%,#ffd700 36%,#d49a08 72%,#b8860b 100%);
+  box-shadow:
+    inset 0 3px 7px rgba(255,255,255,.72),
+    inset 0 -5px 9px rgba(111,65,0,.34),
+    0 4px 0 #76500d,
+    0 8px 22px rgba(255,195,40,.38);
+  text-shadow:0 1px 0 rgba(255,255,255,.42),0 1px 2px rgba(72,43,0,.42);
+  animation:collectGoldGlow 2s ease-in-out infinite;
+  transition:transform .12s ease,filter .16s ease,box-shadow .12s ease;
+}
+.nav .collect:active{
+  transform:translateY(4px);
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.35),0 0 0 transparent;
+  animation:none;
+}
+@keyframes collectGoldGlow{
+  0%,100%{filter:drop-shadow(0 0 4px rgba(255,202,55,.30));box-shadow:inset 0 3px 7px rgba(255,255,255,.72),inset 0 -5px 9px rgba(111,65,0,.34),0 4px 0 #76500d,0 7px 17px rgba(255,195,40,.30)}
+  50%{filter:drop-shadow(0 0 10px rgba(255,215,0,.62));box-shadow:inset 0 3px 7px rgba(255,255,255,.78),inset 0 -5px 9px rgba(111,65,0,.30),0 4px 0 #76500d,0 9px 27px rgba(255,195,40,.58)}
+}
+
+/* Bottom navigation: glass controls and lifted icons, no layout changes */
+.nav button:not(.collect){
+  border:1px solid rgba(155,81,224,.28);
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 2px 0 rgba(0,0,0,.22);
+  color:#e4d8f3;
+  text-shadow:0 1px 3px rgba(0,0,0,.7);
+}
+.nav button:not(.collect):active{transform:translateY(2px);box-shadow:inset 0 1px 4px rgba(255,255,255,.10)}
+.nav button span,.nav button svg{
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.72)) drop-shadow(0 0 5px rgba(183,140,255,.45));
+}
+.nav .collect span,.nav .collect b{filter:drop-shadow(0 1px 1px rgba(92,54,0,.35))}
+
+/* Toast messages, including “Касса пока пуста” */
+#toast{
+  color:#fff;
+  background:linear-gradient(145deg,rgba(34,24,49,.92),rgba(12,13,23,.94));
+  border:1px solid rgba(190,145,230,.48);
+  border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.48),0 0 18px rgba(155,81,224,.14);
+  text-shadow:0 1px 2px rgba(0,0,0,.65);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  padding:12px 17px;
+}
+
+/* Respect Android reduced-motion preferences */
+@media(prefers-reduced-motion:reduce){
+  .nav .collect{animation:none}
+  button,.btn-premium,.secondary,.danger,.shop-tab{transition:none}
+}
+
+</style></head><body>
 <div id="authGate" role="dialog" aria-modal="true" aria-label="Вход в Хозяин Карты"><section class="auth-panel"><div class="auth-brand"><div class="auth-crown">👑</div><h1>ХОЗЯИН<span>КАРТЫ</span></h1><p>Войди, чтобы сохранить свою империю в облаке</p></div><form id="authForm" autocomplete="on"><div class="auth-field"><label for="authEmail">EMAIL</label><input id="authEmail" type="email" placeholder="example@mail.com" autocomplete="email" required></div><div class="auth-field"><label for="authPassword">ПАРОЛЬ</label><input id="authPassword" type="password" placeholder="Минимум 6 символов" autocomplete="current-password" minlength="6" required></div><div id="authError" role="alert"></div><div id="authSuccess" role="status"></div><button id="authLogin" class="auth-action" type="submit">ВОЙТИ</button><button id="authRegister" class="auth-action secondary" type="button">ЗАРЕГИСТРИРОВАТЬСЯ</button><button id="authOffline" class="auth-action offline" type="button">◈ ИГРАТЬ ОФЛАЙН</button></form></section></div><div id="splash" role="dialog" aria-label="Главное меню Хозяин Карты">
  <div class="splash-hud"><button class="splash-chip" onclick="Game.openShop('buy')">💎 <b id="splashGems">0</b>　＋</button><div class="splash-chip">👑　Версия 1.0.0</div></div><div class="splash-account" id="splashAccount" style="display:none"><span id="accountLabel">☁️ Аккаунт подключён</span><button onclick="Game.logout()">ВЫЙТИ</button></div>
  <nav class="splash-actions" aria-label="Главное меню">
