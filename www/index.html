@@ -185,6 +185,7 @@ if(supabaseClient){
    catch(callbackError){console.error('Supabase auth state callback failed:',callbackError)}
   });
  }catch(error){console.error('Supabase auth state listener failed:',error)}
+}
 
 const $=id=>document.getElementById(id),fmt=n=>Math.floor(n).toLocaleString('ru-RU')+' ₽',clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const cities=[{name:'Чита',lat:52.034,lon:113.499},{name:'Иркутск',lat:52.286,lon:104.280},{name:'Улан-Удэ',lat:51.833,lon:107.584}];
