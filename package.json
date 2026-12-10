@@ -4,14 +4,13 @@
   "private": true,
   "description": "Хозяин Карты — мобильная экономическая стратегия",
   "scripts": {
-    "build": "node -e \"const fs=require('fs'),path=require('path');const files=[['leaflet/dist/leaflet.js','leaflet.js'],['leaflet/dist/leaflet.css','leaflet.css'],['leaflet.markercluster/dist/leaflet.markercluster.js','leaflet.markercluster.js'],['leaflet.markercluster/dist/MarkerCluster.css','MarkerCluster.css'],['leaflet.markercluster/dist/MarkerCluster.Default.css','MarkerCluster.Default.css'],['@supabase/supabase-js/dist/umd/supabase.js','supabase.js']];fs.mkdirSync('www/vendor',{recursive:true});for(const [src,dst] of files){const from=path.join('node_modules',src);if(!fs.existsSync(from))throw new Error('Missing vendor asset: '+from);fs.copyFileSync(from,path.join('www/vendor',dst));}console.log('Bundled Leaflet, MarkerCluster and Supabase locally');\""
+    "build": "node -e \"const fs=require('fs'),path=require('path');const files=[['leaflet/dist/leaflet.js','leaflet.js'],['leaflet/dist/leaflet.css','leaflet.css'],['@supabase/supabase-js/dist/umd/supabase.js','supabase.js']];fs.mkdirSync('www/vendor',{recursive:true});for(const [src,dst] of files){const from=path.join('node_modules',src);if(!fs.existsSync(from))throw new Error('Missing vendor asset: '+from);fs.copyFileSync(from,path.join('www/vendor',dst));}console.log('Bundled Leaflet and Supabase locally');\""
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
     "@capacitor/core": "^7.4.3",
     "leaflet": "1.9.4",
-    "@supabase/supabase-js": "2.49.1",
-    "leaflet.markercluster": "1.5.3"
+    "@supabase/supabase-js": "2.120.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.4.3"
