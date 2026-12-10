@@ -116,7 +116,7 @@ button:not(:disabled):not(.nav button):not(.secondary):not(.danger):not(.shop-ta
 button:disabled,.btn-premium:disabled{filter:saturate(.55);box-shadow:none!important;transform:none!important;cursor:default}
 
 /* Glass secondary actions and segmented tabs */
-.secondary,.close,.shop-tab,.shop-close,.splash-chip,
+.secondary,.close,.shop-tab,.shop-close,.splash-chip,.splash-actions button:not(.primary),
 .auth-action.secondary,.auth-action.offline{
   border:1px solid rgba(155,81,224,.50);
   color:#f3eaff;
@@ -133,7 +133,7 @@ button:disabled,.btn-premium:disabled{filter:saturate(.55);box-shadow:none!impor
   backdrop-filter:blur(10px);
   transition:transform .12s ease,box-shadow .16s ease,border-color .16s ease,background .16s ease;
 }
-.secondary:hover,.close:hover,.shop-tab:hover,.shop-close:hover,.splash-chip:hover,
+.secondary:hover,.close:hover,.shop-tab:hover,.shop-close:hover,.splash-chip:hover,.splash-actions button:not(.primary):hover,
 .auth-action.secondary:hover,.auth-action.offline:hover{
   border-color:rgba(190,126,255,.85);
   box-shadow:
@@ -142,7 +142,7 @@ button:disabled,.btn-premium:disabled{filter:saturate(.55);box-shadow:none!impor
     0 3px 0 rgba(35,29,52,.95),
     0 0 18px rgba(155,81,224,.28);
 }
-.secondary:active,.close:active,.shop-tab:active,.shop-close:active,
+.secondary:active,.close:active,.shop-tab:active,.shop-close:active,.splash-actions button:not(.primary):active,
 .splash-chip:active,.auth-action.secondary:active,.auth-action.offline:active{
   transform:translateY(3px);
   box-shadow:inset 0 1px 4px rgba(255,255,255,.12),0 0 0 transparent;
