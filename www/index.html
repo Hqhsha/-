@@ -354,7 +354,6 @@ body.game-active .modal-wrap{padding-bottom:calc(105px + env(safe-area-inset-bot
 #splash .splash-account span{max-width:calc(100% - 100px)!important;min-width:0!important}
 #splash .splash-account button{flex:0 0 auto!important}
 #map{touch-action:pan-x pan-y!important}
-.leaflet-marker-icon{pointer-events:none!important}
 
 </style></head><body>
 <div id="authGate" role="dialog" aria-modal="true" aria-label="Вход в Хозяин Карты"><section class="auth-panel"><div class="auth-brand"><div class="auth-crown">👑</div><h1>ХОЗЯИН<span>КАРТЫ</span></h1><p>Войди, чтобы сохранить свою империю в облаке</p></div><form id="authForm" autocomplete="on"><div class="auth-field"><label for="authEmail">EMAIL</label><input id="authEmail" type="email" placeholder="example@mail.com" autocomplete="email" required></div><div class="auth-field"><label for="authPassword">ПАРОЛЬ</label><input id="authPassword" type="password" placeholder="Минимум 6 символов" autocomplete="current-password" minlength="6" required></div><div id="authError" role="alert"></div><div id="authSuccess" role="status"></div><button id="authLogin" class="auth-action" type="submit">ВОЙТИ</button><button id="authRegister" class="auth-action secondary" type="button">ЗАРЕГИСТРИРОВАТЬСЯ</button><button id="authOffline" class="auth-action offline" type="button">◈ ИГРАТЬ ОФЛАЙН</button></form></section></div><div id="splash" role="dialog" aria-label="Главное меню Хозяин Карты">
